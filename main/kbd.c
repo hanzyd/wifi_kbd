@@ -9,6 +9,7 @@
 #include <class/hid/hid_device.h>
 
 #include "kbd.h"
+#include "log.h"
 
 #define KBD_STREAM_BUFFER_SIZE 256
 
@@ -132,6 +133,11 @@ static void kbd_hid_code_sent(uint8_t hid_code, uint8_t action)
 			}
 		}
 	}
+
+	log_printf("%02x: { %02x, %02x, %02x, %02x, %02x, %02x}\r\n", 
+				active_modifiers, 
+				active_keys[0], active_keys[1], active_keys[2], 
+				active_keys[3], active_keys[4], active_keys[5]);
 
 	tud_hid_keyboard_report(0, active_modifiers, active_keys);
 }
