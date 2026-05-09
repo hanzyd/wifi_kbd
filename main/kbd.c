@@ -119,6 +119,12 @@ static void kbd_hid_code_sent(uint8_t hid_code, uint8_t action)
 	} else {
 		/* Handle Keys */
 		if (is_down) {
+
+			/* Ignore auto repeat */
+			for (int i = 0; i < 6; i++) 
+				if (active_keys[i] == hid_code) 
+					return;
+
 			for (int i = 0; i < 6; i++) {
 				if (active_keys[i] == 0) {
 					active_keys[i] = hid_code;
@@ -129,6 +135,7 @@ static void kbd_hid_code_sent(uint8_t hid_code, uint8_t action)
 			for (int i = 0; i < 6; i++) {
 				if (active_keys[i] == hid_code) {
 					active_keys[i] = 0;
+					break;
 				}
 			}
 		}
